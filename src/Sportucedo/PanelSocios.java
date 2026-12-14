@@ -146,6 +146,7 @@ public class PanelSocios extends JPanel {
 		ventana.getSocios().add(new Socio(nombre, apellidos, telefono, edad, cuota));
 		actualizarTabla();
 		limpiar();
+		ventana.sociosModificados();
 		JOptionPane.showMessageDialog(this, "Socio dado de alta correctamente.");
 	}
 
@@ -184,6 +185,8 @@ public class PanelSocios extends JPanel {
 
 		actualizarTabla();
 		limpiar();
+		ventana.sociosModificados();
+		ventana.reservasModificadas(); // por si sale el nombre en la tabla de reservas
 		JOptionPane.showMessageDialog(this, "Socio modificado correctamente.");
 	}
 
@@ -196,12 +199,20 @@ public class PanelSocios extends JPanel {
 		}
 		Socio s = ventana.getSocios().get(fila);
 
+		if (ventana.tieneReservas(s)) {
+			JOptionPane.showMessageDialog(this,
+					"Este socio tiene reservas. Elimina primero sus reservas.", "No se puede eliminar",
+					JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+
 		int respuesta = JOptionPane.showConfirmDialog(this,
 				"¿Eliminar a " + s.getNombreCompleto() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
 		if (respuesta == JOptionPane.YES_OPTION) {
 			ventana.getSocios().remove(fila);
 			actualizarTabla();
 			limpiar();
+			ventana.sociosModificados();
 		}
 	}
 

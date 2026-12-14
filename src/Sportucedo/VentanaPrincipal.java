@@ -30,6 +30,7 @@ public class VentanaPrincipal extends JFrame {
 
 	private JTabbedPane pestanas;
 	private PanelSocios panelSocios;
+	private PanelReservas panelReservas;
 
 	public VentanaPrincipal() {
 		setTitle("SportUcedo - Gestión del gimnasio");
@@ -41,11 +42,12 @@ public class VentanaPrincipal extends JFrame {
 		crearMenu();
 
 		panelSocios = new PanelSocios(this);
+		panelReservas = new PanelReservas(this);
 
 		// Las pestañas que aún no están hechas llevan un JPanel vacío
 		pestanas = new JTabbedPane();
 		pestanas.addTab("Socios", panelSocios);
-		pestanas.addTab("Actividades y reservas", new JPanel());
+		pestanas.addTab("Actividades y reservas", panelReservas);
 		pestanas.addTab("Gráficas", new JPanel());
 		pestanas.addTab("Ocupación", new JPanel());
 		add(pestanas);
@@ -102,6 +104,37 @@ public class VentanaPrincipal extends JFrame {
 		if (respuesta == JOptionPane.YES_OPTION) {
 			System.exit(0);
 		}
+	}
+
+	// Suma las plazas reservadas de una actividad (todos los días)
+	public int getPlazasOcupadas(Actividad actividad) {
+		int total = 0;
+		for (Reserva r : reservas) {
+			if (r.getActividad() == actividad) {
+				total = total + r.getPlazas();
+			}
+		}
+		return total;
+	}
+
+	// Comprueba si un socio tiene alguna reserva hecha
+	public boolean tieneReservas(Socio socio) {
+		for (Reserva r : reservas) {
+			if (r.getSocio() == socio) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// Se llama cuando cambian los socios: refresca el combo de la pestaña de reservas
+	public void sociosModificados() {
+		panelReservas.actualizarSocios();
+	}
+
+	// Se llama cuando se añade o se borra una reserva: refresca las demás pestañas
+	public void reservasModificadas() {
+		panelReservas.actualizarTablas();
 	}
 
 	public ArrayList<Socio> getSocios() {
