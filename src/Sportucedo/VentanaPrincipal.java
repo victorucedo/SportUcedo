@@ -8,7 +8,6 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
@@ -32,6 +31,7 @@ public class VentanaPrincipal extends JFrame {
 	private PanelSocios panelSocios;
 	private PanelReservas panelReservas;
 	private PanelGraficas panelGraficas;
+	private PanelOcupacion panelOcupacion;
 
 	public VentanaPrincipal() {
 		setTitle("SportUcedo - Gestión del gimnasio");
@@ -45,13 +45,13 @@ public class VentanaPrincipal extends JFrame {
 		panelSocios = new PanelSocios(this);
 		panelReservas = new PanelReservas(this);
 		panelGraficas = new PanelGraficas(this);
+		panelOcupacion = new PanelOcupacion(this);
 
-		// Las pestañas que aún no están hechas llevan un JPanel vacío
 		pestanas = new JTabbedPane();
 		pestanas.addTab("Socios", panelSocios);
 		pestanas.addTab("Actividades y reservas", panelReservas);
 		pestanas.addTab("Gráficas", panelGraficas);
-		pestanas.addTab("Ocupación", new JPanel());
+		pestanas.addTab("Ocupación", panelOcupacion);
 		add(pestanas);
 	}
 
@@ -138,6 +138,7 @@ public class VentanaPrincipal extends JFrame {
 	public void reservasModificadas() {
 		panelReservas.actualizarTablas();
 		panelGraficas.repaint();
+		panelOcupacion.actualizar();
 	}
 
 	public ArrayList<Socio> getSocios() {
