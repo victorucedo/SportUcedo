@@ -1,5 +1,6 @@
 package Sportucedo;
 
+import java.awt.Color;
 import java.util.ArrayList;
 
 import javax.swing.JFrame;
@@ -18,12 +19,17 @@ import javax.swing.JTabbedPane;
  */
 public class VentanaPrincipal extends JFrame {
 
+	// Colores que usan todas las pantallas
+	public static final Color COLOR_FONDO = new Color(245, 245, 245);
+	public static final Color COLOR_PRINCIPAL = new Color(40, 90, 150);
+
 	// Los datos de la aplicación (se pierden al cerrar, no hay base de datos)
 	private ArrayList<Socio> socios = new ArrayList<Socio>();
 	private ArrayList<Actividad> actividades = new ArrayList<Actividad>();
 	private ArrayList<Reserva> reservas = new ArrayList<Reserva>();
 
 	private JTabbedPane pestanas;
+	private PanelSocios panelSocios;
 
 	public VentanaPrincipal() {
 		setTitle("SportUcedo - Gestión del gimnasio");
@@ -34,9 +40,11 @@ public class VentanaPrincipal extends JFrame {
 		cargarActividades();
 		crearMenu();
 
+		panelSocios = new PanelSocios(this);
+
 		// Las pestañas que aún no están hechas llevan un JPanel vacío
 		pestanas = new JTabbedPane();
-		pestanas.addTab("Socios", new JPanel());
+		pestanas.addTab("Socios", panelSocios);
 		pestanas.addTab("Actividades y reservas", new JPanel());
 		pestanas.addTab("Gráficas", new JPanel());
 		pestanas.addTab("Ocupación", new JPanel());
