@@ -1,5 +1,7 @@
 package Sportucedo;
 
+import java.util.ArrayList;
+
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
@@ -9,12 +11,17 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 /**
- * Ventana principal de SportUcedo. Contiene la barra de menú y las cuatro
- * pestañas.
+ * Ventana principal de SportUcedo. Guarda las listas de datos y contiene
+ * la barra de menú y las cuatro pestañas.
  *
  * @author Víctor Ucedo
  */
 public class VentanaPrincipal extends JFrame {
+
+	// Los datos de la aplicación (se pierden al cerrar, no hay base de datos)
+	private ArrayList<Socio> socios = new ArrayList<Socio>();
+	private ArrayList<Actividad> actividades = new ArrayList<Actividad>();
+	private ArrayList<Reserva> reservas = new ArrayList<Reserva>();
 
 	private JTabbedPane pestanas;
 
@@ -24,15 +31,26 @@ public class VentanaPrincipal extends JFrame {
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+		cargarActividades();
 		crearMenu();
 
-		// De momento las pestañas están vacías, se irán rellenando
+		// Las pestañas que aún no están hechas llevan un JPanel vacío
 		pestanas = new JTabbedPane();
 		pestanas.addTab("Socios", new JPanel());
 		pestanas.addTab("Actividades y reservas", new JPanel());
 		pestanas.addTab("Gráficas", new JPanel());
 		pestanas.addTab("Ocupación", new JPanel());
 		add(pestanas);
+	}
+
+	// Catálogo precargado de actividades con su aforo máximo
+	private void cargarActividades() {
+		actividades.add(new Actividad("Yoga", 15));
+		actividades.add(new Actividad("Spinning", 20));
+		actividades.add(new Actividad("Pilates", 12));
+		actividades.add(new Actividad("CrossFit", 10));
+		actividades.add(new Actividad("Zumba", 25));
+		actividades.add(new Actividad("Body Pump", 18));
 	}
 
 	private void crearMenu() {
@@ -76,5 +94,17 @@ public class VentanaPrincipal extends JFrame {
 		if (respuesta == JOptionPane.YES_OPTION) {
 			System.exit(0);
 		}
+	}
+
+	public ArrayList<Socio> getSocios() {
+		return socios;
+	}
+
+	public ArrayList<Actividad> getActividades() {
+		return actividades;
+	}
+
+	public ArrayList<Reserva> getReservas() {
+		return reservas;
 	}
 }
