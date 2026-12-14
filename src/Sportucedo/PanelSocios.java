@@ -125,11 +125,23 @@ public class PanelSocios extends JPanel {
 	}
 
 	private void darDeAlta() {
+		if (!datosCorrectos()) {
+			return;
+		}
 		String nombre = txtNombre.getText().trim();
 		String apellidos = txtApellidos.getText().trim();
 		String telefono = txtTelefono.getText().trim();
 		int edad = Integer.parseInt(txtEdad.getText().trim());
 		String cuota = (String) comboCuota.getSelectedItem();
+
+		if (existeTelefono(telefono)) {
+			mostrarError("Ya existe un socio con ese teléfono.");
+			return;
+		}
+		if (existeNombre(nombre + " " + apellidos)) {
+			mostrarError("Ya existe un socio con ese nombre y apellidos.");
+			return;
+		}
 
 		ventana.getSocios().add(new Socio(nombre, apellidos, telefono, edad, cuota));
 		actualizarTabla();
@@ -144,10 +156,25 @@ public class PanelSocios extends JPanel {
 					JOptionPane.WARNING_MESSAGE);
 			return;
 		}
+		if (!datosCorrectos()) {
+			return;
+		}
 		Socio s = ventana.getSocios().get(fila);
 		String nombre = txtNombre.getText().trim();
 		String apellidos = txtApellidos.getText().trim();
 		String telefono = txtTelefono.getText().trim();
+
+		// Solo se comprueba si se ha cambiado el teléfono o el nombre,
+		// si no, se encontraría a sí mismo en la lista
+		if (!telefono.equals(s.getTelefono()) && existeTelefono(telefono)) {
+			mostrarError("Ya existe un socio con ese teléfono.");
+			return;
+		}
+		String nombreCompleto = nombre + " " + apellidos;
+		if (!nombreCompleto.equalsIgnoreCase(s.getNombreCompleto()) && existeNombre(nombreCompleto)) {
+			mostrarError("Ya existe un socio con ese nombre y apellidos.");
+			return;
+		}
 
 		s.setNombre(nombre);
 		s.setApellidos(apellidos);
@@ -176,6 +203,68 @@ public class PanelSocios extends JPanel {
 			actualizarTabla();
 			limpiar();
 		}
+	}
+
+	// Comprueba que no haya campos vacíos y que teléfono y edad tengan sentido
+	private boolean datosCorrectos() {
+		String nombre = txtNombre.getText().trim();
+		String apellidos = txtApellidos.getText().trim();
+		String telefono = txtTelefono.getText().trim();
+		String edadTexto = txtEdad.getText().trim();
+
+		if (nombre.isEmpty() || apellidos.isEmpty() || telefono.isEmpty() || edadTexto.isEmpty()) {
+			mostrarError("Todos los campos son obligatorios.");
+			return false;
+		}
+
+		if (telefono.length() != 9 || !soloNumeros(telefono)) {
+			mostrarError("El teléfono debe tener 9 números.");
+			return false;
+		}
+
+		if (edadTexto.length() > 3 || !soloNumeros(edadTexto)) {
+			mostrarError("La edad tiene que ser un número.");
+			return false;
+		}
+		int edad = Integer.parseInt(edadTexto);
+		if (edad < 14 || edad > 100) {
+			mostrarError("La edad debe estar entre 14 y 100 años.");
+			return false;
+		}
+		return true;
+	}
+
+	private boolean soloNumeros(String texto) {
+		for (int i = 0; i < texto.length(); i++) {
+			if (!Character.isDigit(texto.charAt(i))) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	// Devuelve true si algún socio ya tiene ese teléfono
+	private boolean existeTelefono(String telefono) {
+		for (Socio s : ventana.getSocios()) {
+			if (s.getTelefono().equals(telefono)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// Devuelve true si algún socio ya tiene ese nombre y apellidos
+	private boolean existeNombre(String nombreCompleto) {
+		for (Socio s : ventana.getSocios()) {
+			if (s.getNombreCompleto().equalsIgnoreCase(nombreCompleto)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void mostrarError(String mensaje) {
+		JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
 	}
 
 	private void actualizarTabla() {
