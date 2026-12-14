@@ -31,6 +31,7 @@ public class VentanaPrincipal extends JFrame {
 	private JTabbedPane pestanas;
 	private PanelSocios panelSocios;
 	private PanelReservas panelReservas;
+	private PanelGraficas panelGraficas;
 
 	public VentanaPrincipal() {
 		setTitle("SportUcedo - Gestión del gimnasio");
@@ -43,12 +44,13 @@ public class VentanaPrincipal extends JFrame {
 
 		panelSocios = new PanelSocios(this);
 		panelReservas = new PanelReservas(this);
+		panelGraficas = new PanelGraficas(this);
 
 		// Las pestañas que aún no están hechas llevan un JPanel vacío
 		pestanas = new JTabbedPane();
 		pestanas.addTab("Socios", panelSocios);
 		pestanas.addTab("Actividades y reservas", panelReservas);
-		pestanas.addTab("Gráficas", new JPanel());
+		pestanas.addTab("Gráficas", panelGraficas);
 		pestanas.addTab("Ocupación", new JPanel());
 		add(pestanas);
 	}
@@ -135,6 +137,7 @@ public class VentanaPrincipal extends JFrame {
 	// Se llama cuando se añade o se borra una reserva: refresca las demás pestañas
 	public void reservasModificadas() {
 		panelReservas.actualizarTablas();
+		panelGraficas.repaint();
 	}
 
 	public ArrayList<Socio> getSocios() {
